@@ -84,7 +84,98 @@ expect(count).toBe("3");
 
 })
 
+ test.only("task3",async({page})=>{
+     await page.goto('https://demoqa.com/login');
+
+    
+    await page.locator('#newUser').click();
+
+    
+    let firstName = "PoovarasanK";
+    let lastName = "Kumar";
+    let userName = firstName;
+    let password = "Poovi@1230";
  
+await page.locator('#firstname').click();
+
+ await page.keyboard.type(firstName)
+
+ await page.keyboard.press("Tab")
+
+
+
+    let copiedFirstName = await page.locator('#firstname').inputValue();
+
+
+    
+    await page.locator('#lastname').fill(lastName);
+
+    
+    await page.locator('#userName').fill(copiedFirstName);
+
+
+    await page.locator('#password').fill(password);
+
+
+
+    await page.locator('#register').click();
+
+
+    await page.waitForTimeout(2000);
+
+    await page.locator('#gotologin').click()
+
+    await page.fill('[placeholder="UserName"]',firstName)
+    await page.fill('[placeholder="Password"]',password)
+    await page.waitForTimeout(2000);
+    await page.locator('[id="login"]').click();
+    await page.waitForTimeout(2000);
+    let a =await page.locator('(//label[@id="userName-label"])[text()="Books : "]').textContent();
+    await page.waitForTimeout(2000);
+    expect(a).toBe("Books : ")
+   let b = await page.locator('[id="userName-value"]').textContent();
+    expect(b).toContain(firstName);
+
+    await page.waitForTimeout(2000);
+
+    
+
+    await page.locator('[id="gotoStore"]').click();
+    await page.waitForTimeout(2000);
+    
+
+    await page.locator('//span[@id="see-book-Learning JavaScript Design Patterns"]/a').click();
+    await page.waitForTimeout(2000);
+
+    let c=await page.locator('//label[text()="Sub Title : "]/../..//descendant::div[@class="col-md-9 col-sm-12"]').textContent();
+
+
+
+    
+
+    
+    
+
+    await page.locator('[id="submit"]').click();
+    
+ let d = await page.locator('//form[@id="userForm"]//h2').textContent();
+    expect(d).toBe("Welcome,")
+
+    console.log("Displaying page==" + d);
+    
+    
+
+
+
+    await page.waitForTimeout(2000)
+
+
+
+
+   
+
+
+})
 
 
 
